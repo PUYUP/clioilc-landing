@@ -25,7 +25,7 @@
 	<title>Docs — clioilc</title>
 	<meta
 		name="description"
-		content="Install clioilc, connect it to your dashboard, and see what your AI coding agents (Claude Code, Devin) did, step by step."
+		content="Install clioilc, connect it to your dashboard, and see what your AI coding agents (Claude Code, Devin, Antigravity) did, step by step."
 	/>
 </svelte:head>
 
@@ -66,8 +66,8 @@
 			connect an account, and nothing leaves your machine until you run <code>clioilc login</code>.
 		</p>
 		<div class="note">
-			<strong>Supported agents today:</strong> Claude Code and Devin CLI (its local sessions;
-			sessions run in Devin's cloud are not read yet). Antigravity and Codex are on the way. Every
+			<strong>Supported agents today:</strong> Claude Code, Devin CLI (its local sessions;
+			sessions run in Devin's cloud are not read yet), and Google Antigravity. Codex is on the way. Every
 			reader follows the same
 			<a href={`${TRACKER_REPO}/blob/main/docs/readers.md`}>reader contract</a>, so all agents show
 			up the same way.
@@ -77,9 +77,10 @@
 		<ul>
 			<li><strong>macOS or Linux.</strong> (The background service needs launchd or systemd.)</li>
 			<li>
-				<strong>Claude Code or Devin CLI</strong>, used at least once on this machine, so that its
-				history exists (<code>~/.claude/projects</code>, or
-				<code>~/.local/share/devin/cli/sessions.db</code>).
+				<strong>Claude Code, Devin CLI, or Antigravity</strong>, used at least once on this machine, so that its
+				history exists (<code>~/.claude/projects</code>,
+				<code>~/.local/share/devin/cli/sessions.db</code>, or
+				<code>~/.gemini/antigravity</code>).
 			</li>
 			<li>
 				<strong>Rust 1.89 or newer</strong> to build the CLI. Install it from
@@ -111,7 +112,10 @@
 clioilc usage import
 
 # Devin CLI (read-only; Devin's own database is never changed)
-clioilc usage import --reader devin`}
+clioilc usage import --reader devin
+
+# Google Antigravity (read-only SQLite sessions)
+clioilc usage import --reader antigravity`}
 		/>
 		<p>Then look at it:</p>
 		<Code
@@ -244,7 +248,7 @@ clioilc service uninstall`}
 			<li><strong>Budgets</strong>: a monthly limit per project, with a warning when the pace would pass it.</li>
 		</ul>
 		<div class="note">
-			Cost is the <strong>API price</strong> of your tokens (Claude, or Devin's SWE models), not
+			Cost is the <strong>API price</strong> of your tokens (Claude, Devin's SWE models, or Gemini), not
 			your bill. If you use an agent through a subscription, it shows what the same work would cost
 			on the API. Models without a published price are counted as <em>unpriced</em>, never as $0.
 		</div>
@@ -452,7 +456,7 @@ cargo uninstall clioilc`}
 		<h2 id="reference">Command reference</h2>
 		<table class="ref">
 			<tbody>
-				<tr><td><code>clioilc usage import [--reader devin]</code></td><td>Read existing agent history into the local database</td></tr>
+				<tr><td><code>clioilc usage import [--reader devin|antigravity]</code></td><td>Read existing agent history into the local database</td></tr>
 				<tr><td><code>clioilc usage report --by day|model|project</code></td><td>Token and error totals in the terminal</td></tr>
 				<tr><td><code>clioilc activity [--date] [--project] [--thinking] [--full]</code></td><td>What the agent did on a day</td></tr>
 				<tr><td><code>clioilc journal [--days]</code></td><td>Work items: status, commits, PRs, what is pending</td></tr>

@@ -25,7 +25,7 @@
 		terminal, or sync it to your dashboard at <a href={DASH_URL}>{DASH_URL.replace('https://', '')}</a>.
 	</p>
 	<p>
-		Claude Code and Devin CLI are supported today. Antigravity and Codex are on the way, and
+		Claude Code, Devin CLI, and Antigravity are supported today. Codex is on the way, and
 		readers for other agents are plugins anyone can write, following a published reader
 		contract.
 	</p>
