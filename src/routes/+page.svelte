@@ -23,7 +23,7 @@
 			h: 640,
 			label: 'Compare',
 			title: 'Which agent is worth it',
-			text: 'Claude Code next to Devin, Antigravity, Ampcode, and Cline, model by model, over the same work: what each one cost, how much of it shipped, and the price per delivered item and per commit.',
+			text: 'Claude Code next to Devin, Antigravity, Ampcode, Cline, and Codex, model by model, over the same work: what each one cost, how much of it shipped, and the price per delivered item and per commit.',
 			alt: 'Compare page: agents and models side by side with responses, cost, items delivered, commits and cost per commit'
 		},
 		{
@@ -53,7 +53,7 @@
 	<title>clioilc — See what your AI coding agent did</title>
 	<meta
 		name="description"
-		content="Every prompt, reply, tool call, error and dollar your AI coding agents spend, in one dashboard, anchored to your git history. Claude Code, Devin, Antigravity, Ampcode, and Cline today."
+		content="Every prompt, reply, tool call, error and dollar your AI coding agents spend, in one dashboard, anchored to your git history. Claude Code, Devin, Antigravity, Ampcode, Cline, and Codex today."
 	/>
 </svelte:head>
 
@@ -62,7 +62,7 @@
 	<h1 class="logo">clioilc</h1>
 	<p class="tagline">
 		See what your AI coding agents did — every prompt, reply, tool call, error and dollar — in one
-		dashboard, tied to the commits and pull requests they produced. Claude Code, Devin, Antigravity, Ampcode, and Cline today.
+		dashboard, tied to the commits and pull requests they produced. Claude Code, Devin, Antigravity, Ampcode, Cline, and Codex today.
 	</p>
 	<div class="cta">
 		<a class="btn btn-primary" href="/docs">Start Tracking</a>
@@ -125,7 +125,10 @@
 		</div>
 		<div class="agent">
 			<h3><span class="dot" style="background:#10a37f"></span>Codex</h3>
-			<p>Coming soon.</p>
+			<p>
+				<strong>Supported.</strong> Read from its local session index and rollout logs, CLI and
+				IDE extension, read-only. Tokens, cost, prompts, replies, and every tool call.
+			</p>
 		</div>
 		<div class="agent">
 			<h3><span class="dot" style="background:#999999"></span>Your agent</h3>
@@ -149,7 +152,7 @@
 			<div class="step-number">1</div>
 			<h3>Install the CLI</h3>
 			<p>
-				<code>cargo install</code> the <code>clioilc</code> CLI and import your Claude Code, Devin, Antigravity, Ampcode, or Cline
+				<code>cargo install</code> the <code>clioilc</code> CLI and import your Claude Code, Devin, Antigravity, Ampcode, Cline, or Codex
 				history.
 				Try <code>clioilc activity</code> in the terminal before anything leaves your machine.
 			</p>
