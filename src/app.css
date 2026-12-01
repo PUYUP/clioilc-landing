@@ -8,7 +8,7 @@
   --border: #e4e4e4;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -23,7 +23,7 @@ main { flex: 1; }
 
 /* NAV */
 .nav {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -35,13 +35,51 @@ main { flex: 1; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  z-index: 1;
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s, padding 0.2s;
 }
+/* Once the page scrolls, give the bar a backdrop so text under it stays readable. */
+.nav.scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+/* BACK TO TOP */
+.to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s, background 0.2s;
+}
+.to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--card); }
+.to-top:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .nav .logo { color: var(--fg); text-decoration: none; font-family: "Outfit", "Google Sans", "Inter", sans-serif; text-transform: none; font-size: 22px; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--fg); }
 @media (max-width: 640px) {
   /* Let the links wrap instead of widening the page. */
+  .to-top { right: 1rem; bottom: 1rem; }
+  .nav.scrolled { padding-top: 0.75rem; padding-bottom: 0.75rem; }
   .nav { padding: 1.25rem 1.25rem; gap: 1rem; align-items: flex-start; font-size: 0.72rem; letter-spacing: 0.08em; }
   .nav > div { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 0.25rem; row-gap: 0.35rem; }
 }
