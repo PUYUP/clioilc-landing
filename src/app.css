@@ -31,9 +31,7 @@ main { flex: 1; }
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2.5rem;
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
   color: var(--muted);
   z-index: 10;
   border-bottom: 1px solid transparent;
@@ -76,12 +74,14 @@ main { flex: 1; }
 .nav .logo { color: var(--fg); text-decoration: none; font-family: "Outfit", "Google Sans", "Inter", sans-serif; text-transform: none; font-size: 22px; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--fg); }
+.nav > div { display: flex; align-items: center; column-gap: 1.25rem; }
+.nav .gh { display: inline-flex; align-items: center; }
 @media (max-width: 640px) {
   /* Let the links wrap instead of widening the page. */
   .to-top { right: 1rem; bottom: 1rem; }
   .nav.scrolled { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .nav { padding: 1.25rem 1.25rem; gap: 1rem; align-items: flex-start; font-size: 0.72rem; letter-spacing: 0.08em; }
-  .nav > div { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 0.25rem; row-gap: 0.35rem; }
+  .nav { padding: 1.25rem 1.25rem; gap: 1rem; align-items: flex-start; font-size: 0.85rem; }
+  .nav > div { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 0.9rem; row-gap: 0.35rem; }
 }
 
 /* HERO */
