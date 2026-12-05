@@ -25,7 +25,7 @@
 		terminal, or sync it to your dashboard at <a href={DASH_URL}>{DASH_URL.replace('https://', '')}</a>.
 	</p>
 	<p>
-		Claude Code, Devin CLI, Antigravity, Ampcode, Cline, Codex, and opencode are supported today, and
+		Claude Code, Devin CLI, Antigravity, Ampcode, Cline, Codex, opencode, and GitHub Copilot CLI are supported today, and
 		readers for other agents are plugins anyone can write, following a published reader
 		contract.
 	</p>

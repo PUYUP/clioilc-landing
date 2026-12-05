@@ -25,7 +25,7 @@
 	<title>Docs — clioilc</title>
 	<meta
 		name="description"
-		content="Install clioilc, connect it to your dashboard, and see what your AI coding agents (Claude Code, Devin, Antigravity, Ampcode, Cline, Codex, opencode) did, step by step."
+		content="Install clioilc, connect it to your dashboard, and see what your AI coding agents (Claude Code, Devin, Antigravity, Ampcode, Cline, Codex, opencode, GitHub Copilot CLI) did, step by step."
 	/>
 </svelte:head>
 
@@ -67,7 +67,7 @@
 		</p>
 		<div class="note">
 			<strong>Supported agents today:</strong> Claude Code, Devin CLI (its local sessions;
-			sessions run in Devin's cloud are not read yet), Google Antigravity, Ampcode, Cline, Codex (CLI and IDE extension), and opencode (CLI and desktop app). Every
+			sessions run in Devin's cloud are not read yet), Google Antigravity, Ampcode, Cline, Codex (CLI and IDE extension), opencode (CLI and desktop app), and GitHub Copilot CLI. Every
 			reader follows the same
 			<a href={`${TRACKER_REPO}/blob/main/docs/readers.md`}>reader contract</a>, so all agents show
 			up the same way.
@@ -77,14 +77,15 @@
 		<ul>
 			<li><strong>macOS or Linux.</strong> (The background service needs launchd or systemd.)</li>
 			<li>
-				<strong>Claude Code, Devin CLI, Antigravity, Ampcode, Cline, Codex, or opencode</strong>, used at least once on this machine, so that its
+				<strong>Claude Code, Devin CLI, Antigravity, Ampcode, Cline, Codex, opencode, or GitHub Copilot CLI</strong>, used at least once on this machine, so that its
 				history exists (<code>~/.claude/projects</code>,
 				<code>~/.local/share/devin/cli/sessions.db</code>,
 				<code>~/.gemini/antigravity</code>,
 				<code>~/.local/share/amp/history.jsonl</code>,
 				<code>~/.cline</code>,
-				<code>~/.codex</code>, or
-				<code>~/.local/share/opencode/opencode.db</code>).
+				<code>~/.codex</code>,
+				<code>~/.local/share/opencode/opencode.db</code>, or
+				<code>~/.copilot</code>).
 			</li>
 			<li>
 				<strong>Rust 1.89 or newer</strong> to build the CLI. Install it from
@@ -131,7 +132,10 @@ clioilc usage import --reader cline
 clioilc usage import --reader codex
 
 # opencode (read-only SQLite in ~/.local/share/opencode)
-clioilc usage import --reader opencode`}
+clioilc usage import --reader opencode
+
+# GitHub Copilot CLI (read-only; its session index and event logs in ~/.copilot)
+clioilc usage import --reader copilot`}
 		/>
 		<p>Then look at it:</p>
 		<Code
@@ -472,7 +476,7 @@ cargo uninstall clioilc`}
 		<h2 id="reference">Command reference</h2>
 		<table class="ref">
 			<tbody>
-				<tr><td><code>clioilc usage import [--reader devin|antigravity|amp|cline|codex|opencode]</code></td><td>Read existing agent history into the local database</td></tr>
+				<tr><td><code>clioilc usage import [--reader devin|antigravity|amp|cline|codex|opencode|copilot]</code></td><td>Read existing agent history into the local database</td></tr>
 				<tr><td><code>clioilc usage report --by day|model|project</code></td><td>Token and error totals in the terminal</td></tr>
 				<tr><td><code>clioilc activity [--date] [--project] [--thinking] [--full]</code></td><td>What the agent did on a day</td></tr>
 				<tr><td><code>clioilc journal [--days]</code></td><td>Work items: status, commits, PRs, what is pending</td></tr>
