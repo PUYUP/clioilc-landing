@@ -14,6 +14,7 @@
 		{ id: 'standup', label: 'Daily standup' },
 		{ id: 'teams', label: 'Team workspaces' },
 		{ id: 'more-machines', label: 'More machines' },
+		{ id: 'profiles', label: 'Several Claude Code profiles' },
 		{ id: 'privacy', label: 'Privacy & encryption' },
 		{ id: 'troubleshooting', label: 'Troubleshooting' },
 		{ id: 'uninstall', label: 'Uninstall' },
@@ -78,7 +79,8 @@
 			<li><strong>macOS or Linux.</strong> (The background service needs launchd or systemd.)</li>
 			<li>
 				<strong>Claude Code, Devin CLI, Antigravity, Ampcode, Cline, Codex, opencode, or GitHub Copilot CLI</strong>, used at least once on this machine, so that its
-				history exists (<code>~/.claude/projects</code>,
+				history exists (<code>~/.claude/projects</code>, or any other
+				<a href="#profiles">Claude Code profile</a>,
 				<code>~/.local/share/devin/cli/sessions.db</code>,
 				<code>~/.gemini/antigravity</code>,
 				<code>~/.local/share/amp/history.jsonl</code>,
@@ -139,7 +141,7 @@ clioilc usage import --reader copilot`}
 		/>
 		<p>Then look at it:</p>
 		<Code
-			code={`# tokens and errors per day (or --by model / --by project)
+			code={`# tokens and errors per day (or --by model / --by project / --by profile)
 clioilc usage report --by day
 
 # what the agent did today: prompts, replies and tool calls
@@ -250,9 +252,10 @@ clioilc service uninstall`}
 		<p>Open <a href={DASH_URL}>{DASH_URL.replace('https://', '')}</a> and sign in with GitHub.</p>
 		<p>
 			The pages that list work (Activity, Journal, Search, Report) share a filter sidebar on the
-			left: project, status, and <strong>models</strong>. Pick one or more models and the pages
-			follow, in this browser, until you clear it. Each item shows its model, who sent it and from
-			which device, and its cost.
+			left: project, status, <strong>models</strong>, <strong>devices</strong>, and
+			<strong>profiles</strong> when you use <a href="#profiles">more than one</a>. Pick one or
+			more and the pages follow, in this browser, until you clear it. Each item shows its model,
+			who sent it and from which device, and its cost.
 		</p>
 		<h3>Overview</h3>
 		<ul>
@@ -264,7 +267,10 @@ clioilc service uninstall`}
 				<strong>Cost</strong>, messages, tokens and tool calls for the last 24 hours, 7, 30 or 90
 				days, hourly or daily. Click a column to open that day.
 			</li>
-			<li><strong>Cost by project, model and member</strong>, to see where the spend goes.</li>
+			<li>
+				<strong>Cost by project, model and member</strong>, to see where the spend goes, and
+				<strong>by profile</strong> once you use more than one Claude Code profile.
+			</li>
 			<li><strong>Budgets</strong>: a monthly limit per project, with a warning when the pace would pass it.</li>
 		</ul>
 		<div class="note">
@@ -393,6 +399,58 @@ clioilc unlink            # stop sharing this folder`}
 			on it first. History whose logs were already deleted stays only in that backup.
 		</p>
 
+		<h2 id="profiles">Several Claude Code profiles</h2>
+		<p>
+			If you run Claude Code with more than one config folder, for example
+			<code>~/.claude-work</code> and <code>~/.claude-personal</code> next to
+			<code>~/.claude</code>, one <code>clioilc watch</code> records all of them. You don't need
+			to set anything up. It reads the <code>projects</code> folder of:
+		</p>
+		<ul>
+			<li><code>~/.claude</code>, shown as the <strong>default</strong> profile;</li>
+			<li>
+				every folder in your home named <code>.claude-&lt;name&gt;</code>,
+				<code>.claude.&lt;name&gt;</code> or <code>.claude_&lt;name&gt;</code>, shown as
+				<strong>&lt;name&gt;</strong>;
+			</li>
+			<li><code>$CLAUDE_CONFIG_DIR</code>, if it is set where you run the command;</li>
+			<li>any folder you list yourself (see below).</li>
+		</ul>
+		<p>
+			The background service doesn't see your shell's environment, so profiles are found by
+			their folder name. A profile you create while the service runs is picked up within 30
+			seconds, without a restart. A symlink to another profile is read once. To see what is
+			found:
+		</p>
+		<Code
+			code={`clioilc profiles
+
+# default      watched    /Users/me/.claude/projects
+# work         watched    /Users/me/.claude-work/projects
+# personal     not found  /Users/me/.claude-personal/projects`}
+		/>
+		<p>
+			<strong>not found</strong> means the profile hasn't been used yet. It will be watched once
+			Claude Code writes its first session there.
+		</p>
+		<p>
+			For a profile outside your home folder, add one line per folder to
+			<code>~/.clioilc/watch-dirs</code>. Give the profile folder or its <code>projects</code>
+			folder. Lines starting with <code>#</code> are ignored. The service reads this file again
+			on its own, so there's no need to restart it.
+		</p>
+		<Code
+			code={`claude ~/work/claude-acme
+claude /opt/claude-team`}
+		/>
+		<p>
+			New activity is recorded from the moment a profile is watched. To bring in a profile's
+			older history, run <code>clioilc usage import</code> once (it reads every profile, and
+			running it again never counts anything twice). Then compare profiles with
+			<code>clioilc usage report --by profile</code>, the <strong>by profile</strong> card on the
+			Overview, or the <strong>Profiles</strong> filter on Activity, Journal, Search and Report.
+		</p>
+
 		<h2 id="privacy">Privacy & encryption</h2>
 		<ul>
 			<li>
@@ -401,7 +459,7 @@ clioilc unlink            # stop sharing this folder`}
 			</li>
 			<li>
 				<strong>Private data</strong> (prompts, replies, thinking, tool summaries, error output,
-				project names) is encrypted at rest, server-side or end-to-end as you chose, and only
+				project names, profile names) is encrypted at rest, server-side or end-to-end as you chose, and only
 				ever shown to you.
 			</li>
 			<li>
@@ -452,6 +510,15 @@ clioilc unlink            # stop sharing this folder`}
 				issue with the message.
 			</dd>
 
+			<dt>A Claude Code profile isn't recorded</dt>
+			<dd>
+				Run <code>clioilc profiles</code>. A profile whose folder isn't named
+				<code>.claude-&lt;name&gt;</code> in your home folder needs a line in
+				<code>~/.clioilc/watch-dirs</code>. One marked <strong>not found</strong> has no
+				<code>projects</code> folder yet. For its older history, run
+				<code>clioilc usage import</code>.
+			</dd>
+
 			<dt>Nothing new shows up in the dashboard</dt>
 			<dd>
 				Run <code>clioilc service status</code>. If it isn't running, run
@@ -476,8 +543,9 @@ cargo uninstall clioilc`}
 		<h2 id="reference">Command reference</h2>
 		<table class="ref">
 			<tbody>
-				<tr><td><code>clioilc usage import [--reader devin|antigravity|amp|cline|codex|opencode|copilot]</code></td><td>Read existing agent history into the local database</td></tr>
-				<tr><td><code>clioilc usage report --by day|model|project</code></td><td>Token and error totals in the terminal</td></tr>
+				<tr><td><code>clioilc usage import [--reader devin|antigravity|amp|cline|codex|opencode|copilot]</code></td><td>Read existing agent history (every Claude Code profile) into the local database</td></tr>
+				<tr><td><code>clioilc usage report --by day|model|project|profile</code></td><td>Token and error totals in the terminal</td></tr>
+				<tr><td><code>clioilc profiles</code></td><td>The Claude Code profiles (config folders) that are recorded</td></tr>
 				<tr><td><code>clioilc activity [--date] [--project] [--thinking] [--full]</code></td><td>What the agent did on a day</td></tr>
 				<tr><td><code>clioilc journal [--days]</code></td><td>Work items: status, commits, PRs, what is pending</td></tr>
 				<tr><td><code>clioilc standup [--send] | webhook | schedule</code></td><td>Daily summary, in the terminal or to team chat</td></tr>
